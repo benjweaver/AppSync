@@ -1,4 +1,10 @@
 # AppSync Unified
+
+> **This branch is a fork**, packaged as `dev.benjweaver.appsyncunified`. It is not
+> Karen/あけみ's release, and questions about it do not belong on upstream's tracker.
+> [CHANGELOG.md](CHANGELOG.md) says what differs from AppSync Unified 116.0, what was tested,
+> and what was not. Everything below this note is upstream's README, unchanged.
+
 ###### Unified AppSync dynamic library for iOS 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, and 18.
 
 ## What is AppSync Unified?
