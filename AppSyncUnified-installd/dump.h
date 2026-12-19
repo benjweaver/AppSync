@@ -1,4 +1,7 @@
 #include <CoreFoundation/CoreFoundation.h>
+#ifdef DEBUG
+#include <CoreFoundation/CFLogUtilities.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,7 +18,6 @@ enum {
 };
 
 #ifdef DEBUG
-#include <CoreFoundation/CFLogUtilities.h>
 CFStringRef entErrorString(int code);
 #endif
 
