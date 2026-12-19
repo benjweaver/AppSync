@@ -11,7 +11,6 @@ MSImageRef MSGetImageByName(const char *file);
 void *MSFindSymbol(MSImageRef image, const char *name);
 void MSHookFunction(void *symbol, void *replace, void **result);
 
-#define DPKG_PATH ROOT_PATH("/var/lib/dpkg/info/ai.akemi.appsyncunified.list")
 
 // Undefine LOG here since my version of cdhash.h defined it earlier
 #undef LOG
@@ -111,11 +110,6 @@ DECL_FUNC(SecCertificateCopySubjectSummary, CFStringRef, SecCertificateRef certi
 }
 
 static uintptr_t ASU_MISValidateSignatureAndCopyInfo(NSString *path, NSDictionary **info) {
-	if (access(DPKG_PATH, F_OK) == -1) {
-		printf("You seem to have installed AppSync Unified from an APT repository that is not cydia.akemi.ai.\n");
-		printf("Please make sure that you download AppSync Unified from the official repository to ensure proper operation.\n");
-	}
-
 	if (info == NULL) {
 		LOG(@"Signing information is NULL.");
 	} else if (*info == nil) {

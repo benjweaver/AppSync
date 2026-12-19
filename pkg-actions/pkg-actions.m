@@ -16,7 +16,6 @@
 	#define LOG(...)
 #endif
 
-#define DPKG_PATH ROOT_PATH("/var/lib/dpkg/info/ai.akemi.appsyncunified.list")
 
 #define L_LAUNCHDAEMON_PATH "/Library/LaunchDaemons"
 #define SL_LAUNCHDAEMON_PATH "/System" L_LAUNCHDAEMON_PATH
@@ -110,10 +109,7 @@ int main(int argc, const char **argv) {
 		printf("AppSync Unified\n");
 		printf("Copyright (C) 2014-2024 Karen/あけみ\n");
 		printf("** PLEASE DO NOT USE APPSYNC UNIFIED FOR PIRACY **\n");
-		if (access(DPKG_PATH, F_OK) == -1) {
-			printf("You seem to have installed AppSync Unified from an APT repository that is not cydia.akemi.ai.\n");
-			printf("Please make sure that you download AppSync Unified from the official repository to ensure proper operation.\n");
-		}
+		printf("This is a fork, packaged as dev.benjweaver.appsyncunified. It is not Karen/あけみ's release.\n");
 		if (geteuid() != 0) {
 			printf("FATAL: This binary must be run as root. (… Actually, how are you even using dpkg without being root?)\n");
 			return 1;
@@ -184,9 +180,9 @@ int main(int argc, const char **argv) {
 		#ifdef POSTINST
 			// The CFUserNotification will only be shown if:
 			//     ・The user is installing AppSync Unified using an APT frontend that supports the CYDIA environment variable (Cydia, Zebra, Sileo, etc.)
-			//     ・The file /ai.akemi.appsyncunified.no-postinst-notification does not exist in the rootFS or the rootless prefix path.
+			//     ・The file /dev.benjweaver.appsyncunified.no-postinst-notification does not exist in the rootFS or the rootless prefix path.
 			//         ※ This was originally used for KarenTools automated testing, but you can still use it to permanently silence the notification when using APT frontends.
-			if (getenv("CYDIA") != NULL && access(ROOT_PATH("/ai.akemi.appsyncunified.no-postinst-notification"), F_OK) == -1) {
+			if (getenv("CYDIA") != NULL && access(ROOT_PATH("/dev.benjweaver.appsyncunified.no-postinst-notification"), F_OK) == -1) {
 				// TODO: For some reason, this notification doesn't appear on my iOS 10 device. It's a minor bug though, so I'll allow it for now.
 				// … Even if that makes my perfectionist self scream in intense, agonising pain (🍍˃̶͈̀ロ˂̶͈́)੭ꠥ⁾⁾
 
