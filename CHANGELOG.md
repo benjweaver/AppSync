@@ -41,15 +41,28 @@ The first version of this fork, based on AppSync Unified 116.0.
 - The package scripts build with Theos's libroot-based `ROOT_PATH`.
 - `dpkg` no longer warns about an obsolete `<` in the ElleKit conflict.
 
+### Known issues
+
+- Removing the package prints "AppSync Unified installation complete!". The install and
+  removal scripts are one program upstream, and the line is not specific to installing.
+
 ### What was tested, and what was not
 
-- **Tested:** the installd hook on iOS 18.7 (22H20), on an iPhone XS Max with Dopamine and
-  ElleKit 1.2, in a package built with `ASU_SKIP_FRONTBOARD=1`. An app signed with `ldid` was
-  refused without the package, installed and started with it, and was refused again after the
-  package was removed.
-- **Not tested:** the FrontBoard hook. It is upstream's code, unchanged, and upstream declares
-  it through iOS 18.2; this fork has not loaded it on a device. The full package, with both
-  hooks, has not been installed on a device either.
+All of it on one device: an iPhone XS Max on iOS 18.7 (22H20), with Dopamine and ElleKit 1.2.
+
+- **Tested, the installd hook alone**, in a package built with `ASU_SKIP_FRONTBOARD=1`. An app
+  signed with `ldid` was refused without the package, installed and started with it, and was
+  refused again after the package was removed.
+- **Tested, the full package**, the same file as this release. SpringBoard was restarted with
+  the FrontBoard hook installed and stayed up; an app signed with `ldid` installed and started,
+  and Settings opened. After the package was removed and SpringBoard restarted again, an app
+  signed the same way was refused. No crash or panic report came from any of it.
+- **What that does not show.** On iOS 18.7 the system already answered "trusted" for both apps
+  before the FrontBoard hook replaced the answer (read from a logging build), so the test shows
+  that the hook loads there and does no harm, not that it changes an outcome. An app with an
+  expired or revoked signature, the case the hook is for, was not tried.
+- **Not tested:** any other iOS version, device, or jailbreak; a device without arm64e; a
+  userspace reboot or a new jailbreak with the full package installed.
 - **Not built:** the package that is not rootless, which needs armv7 and current Xcode cannot
   build, and `appinst`.
 
