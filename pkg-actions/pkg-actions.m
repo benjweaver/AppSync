@@ -3,7 +3,10 @@
 #import <Foundation/Foundation.h>
 #import <rootless.h>
 
+#include <errno.h>
+#include <signal.h>
 #include <spawn.h>
+#include <sys/param.h>
 #include <sys/stat.h>
 #include <version.h>
 
@@ -45,6 +48,52 @@ static const char *determine_launchctl_path() {
 	return ROOT_PATH("/bin/launchctl");
 }
 
+#ifdef ASU_ROOTLESS_PACKAGE
+extern int proc_listallpids(void *, int);
+extern int proc_pidpath(int, void *, uint32_t);
+
+// Asks installd to exit and waits for it. launchd keeps installd's job and starts it again on demand.
+static void terminate_installd() {
+	static const char *installd_path = "/usr/libexec/installd";
+	int count = proc_listallpids(NULL, 0);
+	if (count <= 0) {
+		return;
+	}
+	// Leave room for processes that start between the two calls.
+	size_t capacity = (size_t)count + 64;
+	pid_t *pids = calloc(capacity, sizeof(pid_t));
+	if (pids == NULL) {
+		return;
+	}
+	count = proc_listallpids(pids, (int)(capacity * sizeof(pid_t)));
+	bool found = false;
+	for (int i = 0; i < count; i++) {
+		char path[4 * MAXPATHLEN];
+		if (proc_pidpath(pids[i], path, sizeof(path)) > 0 && strcmp(path, installd_path) == 0) {
+			found = true;
+			printf("Asking installd (pid %d) to exit…\n", pids[i]);
+			kill(pids[i], SIGTERM);
+			// SIGTERM is a request. An installd that is busy finishes what it is doing first,
+			// and until it exits it keeps answering installs the way it did before.
+			bool exited = false;
+			for (int attempt = 0; attempt < 100 && !exited; attempt++) {
+				usleep(100000);
+				exited = (kill(pids[i], 0) == -1 && errno == ESRCH);
+			}
+			if (exited) {
+				printf("installd exited. launchd starts it again at the next install.\n");
+			} else {
+				printf("installd has not exited after 10 seconds, so it is busy. The change takes effect once it does.\n");
+			}
+		}
+	}
+	if (!found) {
+		printf("installd is not running, so there is nothing to stop.\n");
+	}
+	free(pids);
+}
+#endif
+
 static int run_launchctl(const char *path, const char *cmd, bool is_installd) {
 	LOG("run_launchctl() %s %s\n", cmd, path);
 	const char *args[] = { determine_launchctl_path(), cmd, path, NULL };
@@ -84,10 +133,17 @@ int main(int argc, const char **argv) {
 			run_launchctl(INSTALLD_PLIST_PATH_L, "load", true);
 		}
 
-		printf("Unloading and stopping the installd LaunchDaemon…\n");
-		run_launchctl(INSTALLD_PLIST_PATH_SL, "unload", true);
-		printf("Reloading and starting the installd LaunchDaemon…\n");
-		run_launchctl(INSTALLD_PLIST_PATH_SL, "load", true);
+		#ifdef ASU_ROOTLESS_PACKAGE
+			// A rootless jailbreak injects tweaks into a process when it starts, so installd only has to exit and be started again.
+			// Unloading its LaunchDaemon and loading it again is the one step here that can leave a device without installd until the next boot, if the load fails.
+			printf("Leaving the installd LaunchDaemon loaded.\n");
+			terminate_installd();
+		#else
+			printf("Unloading and stopping the installd LaunchDaemon…\n");
+			run_launchctl(INSTALLD_PLIST_PATH_SL, "unload", true);
+			printf("Reloading and starting the installd LaunchDaemon…\n");
+			run_launchctl(INSTALLD_PLIST_PATH_SL, "load", true);
+		#endif
 
 		if (access(ASU_INJECT_PLIST_PATH_OLD, F_OK) != -1) {
 			// This case should never happen, but I'm adding this check here just in case someone somehow has their system in such a weird state.
