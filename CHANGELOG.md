@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [1.0.0] - not yet released
+## [1.0.0] - 2026-12-19
 
 The first version of this fork, based on AppSync Unified 116.0.
 
@@ -66,5 +66,5 @@ All of it on one device: an iPhone XS Max on iOS 18.7 (22H20), with Dopamine and
 - **Not built:** the package that is not rootless, which needs armv7 and current Xcode cannot
   build, and `appinst`.
 
-[Unreleased]: https://github.com/benjweaver/AppSync/compare/benjweaver
-[1.0.0]: https://github.com/benjweaver/AppSync/tree/benjweaver
+[Unreleased]: https://github.com/benjweaver/AppSync/compare/v1.0.0...benjweaver
+[1.0.0]: https://github.com/benjweaver/AppSync/releases/tag/v1.0.0
