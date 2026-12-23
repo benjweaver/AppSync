@@ -2,7 +2,7 @@ Conflicts: ai.akemi.appsyncunified, us.hackulo.appsync50, us.hackulo.appsync50pl
 Depends: firmware (>= 5.0), mobilesubstrate (>= 0.9.5100), firmware (<= 18.7)
 Maintainer: Ben Weaver <ben@benjweaver.dev>
 Homepage: https://github.com/benjweaver/AppSync
-Provides: appsync
+Provides: appsync, net.angelxwind.appsyncunified, ai.akemi.appsyncunified (= 116.0)
 Replaces: ai.akemi.appsyncunified, us.hackulo.appsync50, net.angelxwind.appsyncunified
 Package: dev.benjweaver.appsyncunified
 Name: AppSync Unified (Rootless Fork)
