@@ -42,5 +42,13 @@ ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
 	$(ECHO_NOTHING)find "$(THEOS_STAGING_DIR)" -type d -name "LaunchDaemons" -empty -delete$(ECHO_END)
 endif
 
+# The control file's "firmware (>= 5.0)" is for a package that is not rootless.
+# Rootless jailbreaks start at iOS 15, so a rootless package declares that instead, and the build stops if it could not.
+before-package::
+ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
+	$(ECHO_NOTHING)perl -pi -e 's/firmware \(>= 5\.0\)/firmware (>= 15.0)/' "$(THEOS_STAGING_DIR)/DEBIAN/control"$(ECHO_END)
+	$(ECHO_NOTHING)grep -q "^Depends:.*firmware (>= 15\.0)" "$(THEOS_STAGING_DIR)/DEBIAN/control" || { echo "Makefile: the control file no longer has \"firmware (>= 5.0)\" to raise to 15.0 for a rootless package." >&2; exit 1; }$(ECHO_END)
+endif
+
 after-install::
 	install.exec "killall backboardd; exit 0" # backboardd doesn't exist on iOS 5, but that's fine since… FrontBoard also doesn't exist on iOS 5. ;P
