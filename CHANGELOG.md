@@ -8,6 +8,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- The package accepts every iOS that a rootless jailbreak runs on: iOS 15 and above, with no
+  upper limit. 1.0.0 declared 18.7 as the newest, and `dpkg` refused it on 18.7.1 and later.
+  Only iOS 18.7 has been tested (see 1.0.0 below). The FrontBoard hook loads into SpringBoard,
+  so on a version nobody has tried, build with `ASU_SKIP_FRONTBOARD=1` and try the installd
+  hook alone first.
+- The package provides `ai.akemi.appsyncunified` (as version 116.0) and
+  `net.angelxwind.appsyncunified`, the names upstream's package answers to. Packages that
+  depend on either, `appinst` among them, now install beside it, and it can take upstream's
+  place while they are installed.
+
+### Fixed
+
+- A package that is not rootless builds again with current Theos: `asu_inject.c` set three
+  paths with `ROOT_PATH()` at file scope. It was built for armv7, armv7s, arm64, and arm64e
+  against the iPhoneOS 16.5 SDK (`TARGET=iphone:clang:16.5:7.0`) and not run. Only rootless
+  packages are released.
+
 ## [1.0.0] - 2026-12-19
 
 The first version of this fork, based on AppSync Unified 116.0.
