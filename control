@@ -6,7 +6,7 @@ Provides: appsync, net.angelxwind.appsyncunified, ai.akemi.appsyncunified (= 116
 Replaces: ai.akemi.appsyncunified, us.hackulo.appsync50, net.angelxwind.appsyncunified
 Package: dev.benjweaver.appsyncunified
 Name: AppSync Unified (Rootless Fork)
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm
 Description: Enables the ability to install unsigned/fakesigned iOS applications. A fork of AppSync Unified 116.0 for rootless jailbreaks.
 Section: Tweaks
