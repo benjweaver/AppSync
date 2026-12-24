@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - The package accepts every iOS that a rootless jailbreak runs on: iOS 15 and above, with no
   upper limit. 1.0.0 declared 18.7 as the newest, and `dpkg` refused it on 18.7.1 and later.
-  Only iOS 18.7 has been tested (see 1.0.0 below). The FrontBoard hook loads into SpringBoard,
+  Only iOS 18.7 has been tested. The FrontBoard hook loads into SpringBoard,
   so on a version nobody has tried, build with `ASU_SKIP_FRONTBOARD=1` and try the installd
   hook alone first.
 - The package provides `ai.akemi.appsyncunified` (as version 116.0) and
@@ -32,14 +32,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### What was tested, and what was not
 
 - **The code is 1.0.0's.** The two hooks and the install scripts in this version's `.deb` match
-  1.0.0's instruction for instruction. Only the package's control data changed, so 1.0.0's test
-  on an iPhone XS Max (below) is the one that covers them.
+  1.0.0's instruction for instruction. Only the package's control data changed.
 - **Tested, the control data**, with `dpkg` on a Mac against stand-in `firmware` packages: this
   version configures on iOS 15.0, on 18.7.2, and on later versions, is refused on 14.8, and
   takes the place of `ai.akemi.appsyncunified` while a package that depends on that name is
   installed.
-- **Not tested: this file on a device.** It has not been installed on a jailbroken device, and
-  this fork's package has been run on no iOS other than 18.7.
+- **Tested, the released file on a device**, later on the day it was released: an iPhone XS Max
+  on iOS 18.7 (22H20), with Dopamine and ElleKit 1.2. With no AppSync installed, an app signed
+  with `ldid` was refused. With this file installed, SpringBoard was restarted and stayed up;
+  the app installed and started, with the FrontBoard hook's library among those loaded into it,
+  and Settings opened. After the package was removed, an app signed the same way was refused,
+  and SpringBoard was restarted again and stayed up. No crash or panic report came from any of
+  it.
+- **What that does not show.** As with 1.0.0, the test shows that the FrontBoard hook loads on
+  iOS 18.7 and does no harm, not that it changes an outcome: an app signed with `ldid` also
+  opened there with the installd hook alone.
+- **Not tested:** any other iOS version, device, or jailbreak; a device without arm64e; a
+  userspace reboot or a new jailbreak with the package installed.
 - **Built, not run:** a package that is not rootless. **Not built:** `appinst`.
 
 ## [1.0.0] - 2026-12-19
