@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
 ### Changed
 
 - The package accepts every iOS that a rootless jailbreak runs on: iOS 15 and above, with no
@@ -26,6 +28,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   paths with `ROOT_PATH()` at file scope. It was built for armv7, armv7s, arm64, and arm64e
   against the iPhoneOS 16.5 SDK (`TARGET=iphone:clang:16.5:7.0`) and not run. Only rootless
   packages are released.
+
+### What was tested, and what was not
+
+- **The code is 1.0.0's.** The two hooks and the install scripts in this version's `.deb` match
+  1.0.0's instruction for instruction. Only the package's control data changed, so 1.0.0's test
+  on an iPhone XS Max (below) is the one that covers them.
+- **Tested, the control data**, with `dpkg` on a Mac against stand-in `firmware` packages: this
+  version configures on iOS 15.0, on 18.7.2, and on later versions, is refused on 14.8, and
+  takes the place of `ai.akemi.appsyncunified` while a package that depends on that name is
+  installed.
+- **Not tested: this file on a device.** It has not been installed on a jailbroken device, and
+  this fork's package has been run on no iOS other than 18.7.
+- **Built, not run:** a package that is not rootless. **Not built:** `appinst`.
 
 ## [1.0.0] - 2026-12-19
 
@@ -85,5 +100,6 @@ All of it on one device: an iPhone XS Max on iOS 18.7 (22H20), with Dopamine and
 - **Not built:** the package that is not rootless, which needs armv7 and current Xcode cannot
   build, and `appinst`.
 
-[Unreleased]: https://github.com/benjweaver/AppSync/compare/v1.0.0...benjweaver
+[Unreleased]: https://github.com/benjweaver/AppSync/compare/v1.1.0...benjweaver
+[1.1.0]: https://github.com/benjweaver/AppSync/releases/tag/v1.1.0
 [1.0.0]: https://github.com/benjweaver/AppSync/releases/tag/v1.0.0
